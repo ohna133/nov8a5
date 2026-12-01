@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ĐỀ KIỂM TRA CUỐI HỌC KÌ I – MÔN TIẾNG ANH 8 | Ms Lâm Oanh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-purple: #8854C0;
+      --primary-purple-dark: #633696;
+      --accent-yellow: #FDCB6E;
+      --accent-mint: #00C9A7;
+      --accent-pink: #FF7EB3;
+      --accent-blue: #29B6F6;
+      --correct-green: #00D26A;
+      --correct-green-dark: #009E4F;
+      --wrong-red: #FF4757;
+      --wrong-red-dark: #C92A38;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-main: #2D3436;
+      --text-muted: #636E72;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', 'Quicksand', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(-45deg, #8854C0, #FF85B3, #FDCB6E, #00C9A7, #54A0FF);
+      background-size: 400% 400%;
+      animation: gradientFlow 16s ease infinite;
+      padding: 24px 16px 80px 16px;
+      position: relative;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Fun SVG Motifs Layer */
+    .floating-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-motif {
+      position: absolute;
+      opacity: 0.72;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+      animation: floatAround 14s ease-in-out infinite;
+    }
+
+    @keyframes floatAround {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      33% { transform: translateY(-22px) rotate(8deg) scale(1.05); }
+      66% { transform: translateY(14px) rotate(-6deg) scale(0.97); }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Fixed Left Countdown Timer Widget */
+    .timer-widget {
+      position: fixed;
+      left: 16px;
+      top: 16px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #8854C0;
+      border-radius: 20px;
+      padding: 12px 16px;
+      box-shadow: 0 6px 0 #633696, 0 12px 24px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 168px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease;
+    }
+
+    .timer-widget.warning {
+      border-color: var(--wrong-red);
+      box-shadow: 0 6px 0 var(--wrong-red-dark), 0 12px 24px rgba(255, 71, 87, 0.3);
+      animation: pulseTimer 1s infinite;
+    }
+
+    @keyframes pulseTimer {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .timer-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary-purple);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .timer-display {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #2D3436;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-widget.warning .timer-display {
+      color: var(--wrong-red);
+    }
+
+    .progress-mini {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #00897B;
+      background: #E0F2F1;
+      padding: 4px 8px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .sound-toggle-btn {
+      margin-top: 2px;
+      background: #F3E5F5;
+      border: 2px solid #CE93D8;
+      color: #6A1B9A;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sound-toggle-btn:hover {
+      background: #E1BEE7;
+    }
+
+    /* Main Centered Container */
+    .main-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 1380px) {
+      .main-wrapper {
+        margin-left: 205px;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 1379px) {
+      body {
+        padding-top: 135px;
+      }
+      .timer-widget {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        width: calc(100% - 32px);
+        max-width: 620px;
+        padding: 8px 14px;
+        gap: 10px;
+      }
+      .timer-display {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* Header Card */
+    .exam-header-card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 22px 28px;
+      margin-bottom: 24px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 10px 0 rgba(99, 54, 150, 0.35), 0 18px 36px rgba(0, 0, 0, 0.16);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exam-header-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #00C9A7, #FDCB6E, #FF7EB3, #8854C0);
+    }
+
+    .teacher-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #E3F2FD, #F3E5F5);
+      border: 2px solid #8854C0;
+      color: #5E35B1;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .exam-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #2D3436;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+
+    .exam-subtitle {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #57606F;
+    }
+
+    /* Persistent Report Summary Banner (Shown after submit when returning to quiz) */
+    #persistent-report-banner {
+      display: none;
+      background: #FFFFFF;
+      border: 4px solid #8854C0;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 0 #633696, 0 16px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Section Cards */
+    .part-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 26px;
+      margin-bottom: 26px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.12), 0 14px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .part-header {
+      background: linear-gradient(135deg, #8854C0, #6C5CE7);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 16px;
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 0 #4B2C7A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .part-instruction {
+      background: #FFF9DB;
+      border-left: 5px solid #FDCB6E;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #4A4A4A;
+      margin: 14px 0;
+      font-style: italic;
+    }
+
+    /* Question Box */
+    .question-box {
+      background: #FFFFFF;
+      border: 2.5px solid #E9ECEF;
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 0 #E2E8F0;
+    }
+
+    .question-box.graded-correct {
+      border-color: var(--correct-green);
+      background: #F0FFF7;
+      box-shadow: 0 5px 0 var(--correct-green-dark);
+    }
+
+    .question-box.graded-wrong {
+      border-color: var(--wrong-red);
+      background: #FFF5F6;
+      box-shadow: 0 5px 0 var(--wrong-red-dark);
+    }
+
+    .question-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-number-badge {
+      background: #00C9A7;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 4px 12px;
+      border-radius: 12px;
+      box-shadow: 0 3px 0 #00967D;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .question-box.graded-correct .q-number-badge {
+      background: var(--correct-green);
+      box-shadow: 0 3px 0 var(--correct-green-dark);
+    }
+
+    .question-box.graded-wrong .q-number-badge {
+      background: var(--wrong-red);
+      box-shadow: 0 3px 0 var(--wrong-red-dark);
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #2D3436;
+    }
+
+    .q-text u, .option-btn u {
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 3px;
+      font-weight: 900;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 3D Gamified Option Button */
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: #F8F9FA;
+      border: 2.5px solid #DCE1E7;
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2D3436;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #CBD5E1;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.015);
+      background: #F3E5F5;
+      border-color: #B388EB;
+      box-shadow: 0 7px 0 #9B6DD6;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(3px) scale(0.99);
+      box-shadow: 0 2px 0 #633696;
+    }
+
+    /* Selected State (Purple during test) */
+    .option-btn.selected {
+      background: var(--primary-purple);
+      border-color: #6C3BA8;
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 var(--primary-purple-dark);
+    }
+
+    .option-btn.selected .opt-letter {
+      background: #FFFFFF;
+      color: var(--primary-purple);
+    }
+
+    /* Graded States */
+    .option-btn.correct-answer {
+      background: var(--correct-green) !important;
+      border-color: var(--correct-green-dark) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 5px 0 var(--correct-green-dark) !important;
+    }
+
+    .option-btn.correct-answer .opt-letter {
+      background: #FFFFFF !important;
+      color: var(--correct-green-dark) !important;
+    }
+
+    .option-btn.wrong-answer {
+      background: var(--wrong-red) !important;
+      border-color: var(--wrong-red-dark) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 5px 0 var(--wrong-red-dark) !important;
+    }
+
+    .option-btn.wrong-answer .opt-letter {
+      background: #FFFFFF !important;
+      color: var(--wrong-red-dark) !important;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #E2E8F0;
+      color: #2D3436;
+      font-weight: 900;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    /* Shake Animation for Wrong Answer */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-8px) rotate(-1deg); }
+      30% { transform: translateX(8px) rotate(1deg); }
+      45% { transform: translateX(-6px); }
+      60% { transform: translateX(6px); }
+      75% { transform: translateX(-3px); }
+      90% { transform: translateX(3px); }
+    }
+
+    .shake-anim {
+      animation: shakeError 0.55s ease-in-out;
+    }
+
+    /* Side-by-Side Split Layout for Reading */
+    .reading-split-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .reading-split-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .reading-passage-pane {
+      background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%);
+      border: 3px solid #74B9FF;
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 0 #54A0FF;
+      position: sticky;
+      top: 20px;
+    }
+
+    @media (max-width: 1379px) {
+      .reading-passage-pane {
+        top: 125px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .reading-passage-pane {
+        position: static;
+      }
+    }
+
+    .passage-badge {
+      display: inline-block;
+      background: #0984E3;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .passage-text {
+      font-size: 1.04rem;
+      line-height: 1.8;
+      color: #2D3436;
+      font-weight: 600;
+      text-align: justify;
+    }
+
+    .passage-text p {
+      margin-bottom: 12px;
+    }
+
+    .blank-pill {
+      display: inline-block;
+      background: #FFEAA7;
+      border: 2px solid #FDCB6E;
+      color: #B7791F;
+      font-weight: 900;
+      padding: 0 8px;
+      border-radius: 8px;
+    }
+
+    .reading-questions-pane .options-grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* Detailed Explanation Box inside each question after submit */
+    .explanation-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 2px dashed #8854C0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .question-box.graded-wrong .explanation-panel {
+      border-color: var(--wrong-red);
+      background: #FFF9FA;
+    }
+
+    .question-box.graded-correct .explanation-panel {
+      border-color: var(--correct-green);
+      background: #F4FFF9;
+    }
+
+    .exp-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .tag-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .tag-wrong {
+      background: #FFE0E3;
+      color: #C92A38;
+    }
+
+    .tag-correct {
+      background: #D3F9D8;
+      color: #1B7A37;
+    }
+
+    .tag-root {
+      background: #EDE7F6;
+      color: #5E35B1;
+    }
+
+    .replay-fx-btn {
+      margin-left: auto;
+      background: #FFF3BF;
+      border: 1.5px solid #FCC419;
+      color: #8F5B00;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Submit Button Area */
+    .submit-section {
+      text-align: center;
+      margin-top: 32px;
+      margin-bottom: 24px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #00D26A, #00B894);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 22px;
+      padding: 18px 48px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #008F47, 0 16px 32px rgba(0, 210, 106, 0.35);
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 11px 0 #008F47, 0 20px 36px rgba(0, 210, 106, 0.45);
+    }
+
+    .submit-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 4px 0 #008F47;
+    }
+
+    /* Result Popup Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 20, 45, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 5000;
+      overflow-y: auto;
+      padding: 24px 16px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .report-modal-card {
+      background: #FFFFFF;
+      border-radius: 28px;
+      max-width: 920px;
+      width: 100%;
+      padding: 28px;
+      border: 4px solid #FDCB6E;
+      box-shadow: 0 12px 0 #8854C0, 0 24px 48px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      margin: auto;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .score-hero-box {
+      background: linear-gradient(135deg, #8854C0, #FF7EB3);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 0 #5E3391;
+    }
+
+    .score-big {
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 6px 0;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px 0;
+      font-size: 0.93rem;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .matrix-table th {
+      background: #8854C0;
+      color: #FFFFFF;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 800;
+    }
+
+    .matrix-table td {
+      padding: 10px 12px;
+      border-bottom: 1.5px solid #EDF2F7;
+      font-weight: 700;
+    }
+
+    .matrix-table tr:nth-child(even) td {
+      background: #FAF8FF;
+    }
+
+    .level-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .level-mastered { background: #D3F9D8; color: #1B7A37; }
+    .level-practice { background: #FFF3BF; color: #9C6500; }
+    .level-weak { background: #FFE0E3; color: #C92A38; }
+
+    .competency-section {
+      background: #F8F9FA;
+      border-radius: 18px;
+      padding: 18px 20px;
+      border: 2px solid #E2E8F0;
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+
+    .competency-section h3 {
+      color: #5E35B1;
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      font-weight: 900;
+    }
+
+    .competency-block {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      border-left: 4px solid #8854C0;
+    }
+
+    .close-review-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #8854C0, #6C5CE7);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 18px;
+      padding: 15px 24px;
+      font-family: inherit;
+      font-size: 1.12rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #4B2C7A;
+      transition: transform 0.15s ease;
+    }
+
+    .close-review-btn:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Fun SVG Background Layer -->
+  <div class="floating-bg-layer" aria-hidden="true">
+    <!-- Star 1 -->
+    <svg class="floating-motif" style="top: 6%; left: 4%; width: 58px; animation-delay: 0s;" viewBox="0 0 64 64">
+      <polygon points="32,4 40,22 60,24 45,38 49,58 32,48 15,58 19,38 4,24 24,22" fill="#FFE066" stroke="#F59F00" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <!-- Cute Doraemon-style Kitty Bell & Face -->
+    <svg class="floating-motif" style="top: 12%; right: 5%; width: 72px; animation-delay: 2s;" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="32" fill="#29B6F6" stroke="#0277BD" stroke-width="3"/>
+      <ellipse cx="40" cy="44" rx="25" ry="22" fill="#FFFFFF"/>
+      <ellipse cx="33" cy="27" rx="6" ry="8" fill="#FFFFFF" stroke="#2D3436" stroke-width="2"/>
+      <ellipse cx="47" cy="27" rx="6" ry="8" fill="#FFFFFF" stroke="#2D3436" stroke-width="2"/>
+      <circle cx="35" cy="28" r="2.2" fill="#2D3436"/>
+      <circle cx="45" cy="28" r="2.2" fill="#2D3436"/>
+      <circle cx="40" cy="35" r="4.5" fill="#FF4757"/>
+      <path d="M25,47 Q40,60 55,47" fill="none" stroke="#2D3436" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="17" y1="38" x2="29" y2="40" stroke="#2D3436" stroke-width="2"/>
+      <line x1="51" y1="40" x2="63" y2="38" stroke="#2D3436" stroke-width="2"/>
+    </svg>
+    <!-- Fluffy Cloud -->
+    <svg class="floating-motif" style="top: 34%; left: 2%; width: 84px; animation-delay: 4s;" viewBox="0 0 96 60">
+      <path d="M24,48 H72 A16,16 0 0,0 74,16 A22,22 0 0,0 32,14 A18,18 0 0,0 24,48 Z" fill="#FFFFFF" stroke="#74B9FF" stroke-width="3"/>
+    </svg>
+    <!-- Strawberry Fruit -->
+    <svg class="floating-motif" style="top: 52%; right: 3%; width: 62px; animation-delay: 1.5s;" viewBox="0 0 64 64">
+      <path d="M32,16 C16,16 12,32 22,48 C27,55 37,55 42,48 C52,32 48,16 32,16 Z" fill="#FF6B81" stroke="#C92A38" stroke-width="3"/>
+      <path d="M20,17 Q32,24 44,17 Q37,10 32,14 Q27,10 20,17 Z" fill="#00D26A" stroke="#008F47" stroke-width="2"/>
+      <circle cx="26" cy="28" r="1.8" fill="#FFE066"/>
+      <circle cx="38" cy="28" r="1.8" fill="#FFE066"/>
+      <circle cx="32" cy="36" r="1.8" fill="#FFE066"/>
+      <circle cx="27" cy="43" r="1.8" fill="#FFE066"/>
+      <circle cx="37" cy="43" r="1.8" fill="#FFE066"/>
+    </svg>
+    <!-- Pastel Flower -->
+    <svg class="floating-motif" style="top: 74%; left: 5%; width: 66px; animation-delay: 3.2s;" viewBox="0 0 64 64">
+      <circle cx="32" cy="16" r="10" fill="#FF9FF3"/>
+      <circle cx="46" cy="26" r="10" fill="#FF9FF3"/>
+      <circle cx="41" cy="44" r="10" fill="#FF9FF3"/>
+      <circle cx="23" cy="44" r="10" fill="#FF9FF3"/>
+      <circle cx="18" cy="26" r="10" fill="#FF9FF3"/>
+      <circle cx="32" cy="31" r="9" fill="#FECA57" stroke="#FF9F43" stroke-width="2.5"/>
+    </svg>
+    <!-- Golden Bell -->
+    <svg class="floating-motif" style="bottom: 8%; right: 6%; width: 58px; animation-delay: 5s;" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="22" fill="#FDCB6E" stroke="#E17055" stroke-width="3"/>
+      <line x1="12" y1="26" x2="52" y2="26" stroke="#E17055" stroke-width="3"/>
+      <circle cx="32" cy="36" r="4.5" fill="#2D3436"/>
+      <line x1="32" y1="40" x2="32" y2="52" stroke="#2D3436" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <!-- Confetti Layer -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Fixed Left 50-Minute Countdown Timer -->
+  <aside class="timer-widget" id="timer-widget" aria-label="Đồng hồ đếm ngược">
+    <div class="timer-label">⏳ Thời gian còn lại</div>
+    <div class="timer-display" id="timer-display">50:00</div>
+    <div class="progress-mini" id="progress-mini">Đã làm: 0 / 50 câu</div>
+    <button type="button" class="sound-toggle-btn" id="sound-toggle-btn" onclick="toggleSound()">🔊 Âm thanh: BẬT</button>
+  </aside>
+
+  <!-- Main Exam Content -->
+  <main class="main-wrapper">
+    <header class="exam-header-card">
+      <div class="teacher-badge">👩‍🏫 Giáo viên tạo: Ms Lâm Oanh</div>
+      <h1 class="exam-title">ĐỀ KIỂM TRA CUỐI HỌC KÌ I – MÔN TIẾNG ANH 8</h1>
+      <p class="exam-subtitle">Trọng tâm kiến thức: Unit 4 – Unit 5 – Unit 6 | Thời gian làm bài: 60 phút (50 câu trắc nghiệm)</p>
+    </header>
+
+    <!-- Persistent Report Summary Banner (visible on exam page after closing popup) -->
+    <section id="persistent-report-banner" aria-live="polite"></section>
+
+    <!-- Quiz Container -->
+    <div id="quiz-root"></div>
+
+    <!-- Submit Button -->
+    <div class="submit-section" id="submit-section">
+      <button type="button" class="submit-btn" id="submit-btn" onclick="submitQuiz()">
+        🚀 NỘP BÀI & XEM ĐÁNH GIÁ CHI TIẾT
+      </button>
+    </div>
+  </main>
+
+  <!-- Score & Competency Report Modal Popup -->
+  <div class="modal-overlay" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="modal-score-title">
+    <div class="report-modal-card" id="report-modal-content"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API SOUND ENGINE (No external links needed)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('sound-toggle-btn');
+      btn.textContent = soundEnabled ? '🔊 Âm thanh: BẬT' : '🔇 Âm thanh: TẮT';
+    }
+
+    // Soft pop sound when selecting an option during exam
+    function playSelectPop() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(760, ctx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    // Joyful "Ding" Chime for Correct
+    function playDing() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const notes = [1046.5, 1318.5, 1567.98]; // C6, E6, G6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const startTime = ctx.currentTime + idx * 0.07;
+          osc.frequency.setValueAtTime(freq, startTime);
+          gain.gain.setValueAtTime(0.22, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + 0.46);
+        });
+      } catch (e) {}
+    }
+
+    // Playful "Téo tèo tèo" descending sound for Wrong
+    function playWrong() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const notes = [
+          { freq: 329.63, dur: 0.16, delay: 0.0 },   // E4 (Téo)
+          { freq: 311.13, dur: 0.16, delay: 0.17 },  // Eb4 (tèo)
+          { freq: 293.66, dur: 0.16, delay: 0.34 },  // D4 (tèo)
+          { freq: 261.63, dur: 0.42, delay: 0.51 }   // C4 (tèoooo)
+        ];
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(900, ctx.currentTime + n.delay);
+          osc.frequency.setValueAtTime(n.freq, ctx.currentTime + n.delay);
+          if (n.dur > 0.3) {
+            osc.frequency.linearRampToValueAtTime(n.freq - 18, ctx.currentTime + n.delay + n.dur);
+          }
+          gain.gain.setValueAtTime(0.16, ctx.currentTime + n.delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.delay + n.dur);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + n.delay);
+          osc.stop(ctx.currentTime + n.delay + n.dur + 0.02);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. CONFETTI PARTICLE ENGINE
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti() {
+      const colors = ['#00D26A', '#FDCB6E', '#FF7EB3', '#8854C0', '#00C9A7', '#54A0FF', '#FF4757'];
+      for (let i = 0; i < 120; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 140,
+          w: 8 + Math.random() * 8,
+          h: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 6,
+          vy: 3 + Math.random() * 5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12
+        });
+      }
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.rot += p.vRot;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+      confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 30);
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    // =========================================================================
+    // 3. COMPLETE 50-QUESTION DATABASE WITH MASTER'S-LEVEL EXPLANATIONS
+    // =========================================================================
+    const PASSAGE_CLOZE = `
+      <div class="passage-badge">📖 BÀI ĐỌC ĐIỀN TỪ (Questions 31–35)</div>
+      <div class="passage-text">
+        <p>Tet, or Lunar New Year, is the most important celebration in Vietnamese culture. Before Tet, people clean and decorate their houses with peach blossoms, apricot blossoms, and kumquat trees to chase <span class="blank-pill">(31) _______</span> bad luck from the old year. Families also prepare traditional foods such as banh chung and pickled onions. On New Year's Eve, people gather to watch fireworks and welcome the new year together. During the first days of Tet, it is a <span class="blank-pill">(32) _______</span> for people to visit their relatives, teachers, and friends to exchange best wishes. Children are always excited because they receive lucky money in red envelopes, which symbolizes good fortune and <span class="blank-pill">(33) _______</span> for the elderly. Tet is not only a holiday; it is also a special occasion for family <span class="blank-pill">(34) _______</span> and expressing respect to ancestors. If you visit Viet Nam during this time, you <span class="blank-pill">(35) _______</span> experience a warm and festive atmosphere everywhere.</p>
+      </div>
+    `;
+
+    const PASSAGE_COMPREHENSION = `
+      <div class="passage-badge">📖 BÀI ĐỌC HIỂU (Questions 36–40)</div>
+      <div class="passage-text">
+        <p>The Inuit are a group of culturally similar indigenous peoples inhabiting the Arctic regions of Greenland, Canada, and Alaska. Traditionally, the Inuit lived a nomadic lifestyle, moving from place to place to hunt seals, whales, and caribou. During the harsh winter months, they built temporary shelters out of blocks of snow called igloos, which were surprisingly warm inside. To travel across the frozen landscape, they relied on dogsleds and kayaks.</p>
+        <p>Today, the lifestyle of the Inuit has changed significantly. Most Inuit people live in modern wooden houses in permanent settlements rather than igloos. Snowmobiles have largely replaced dogsleds for transportation, and young people attend modern schools and use the internet. However, the Inuit still work hard to preserve their unique culture. They continue to speak their native languages, tell traditional stories, and pass down hunting and carving skills to younger generations.</p>
+      </div>
+    `;
+
+    // Knowledge Matrix Domains:
+    // 'phonetics': Phát âm & Trọng âm (Q1-Q5)
+    // 'vocab_comm': Từ vựng & Giao tiếp Unit 4-6 (Q6-Q12, Q23, Q24, Q26, Q27)
+    // 'grammar_quant_art': Ngữ pháp: Lượng từ, Mạo từ & Từ để hỏi (Q13-Q19, Q28, Q29)
+    // 'grammar_cond_fut': Ngữ pháp: Thì Tương lai đơn & Câu điều kiện loại 1 (Q20-Q22, Q25, Q30)
+    // 'reading': Kỹ năng Đọc hiểu & Đọc điền từ (Q31-Q40)
+    // 'writing': Kỹ năng Viết câu & Cấu trúc tương đương (Q41-Q50)
+
+    const QUESTIONS = [
+      // PART I. PHONETICS (1-5)
+      {
+        id: 1,
+        part: 'PART I. PHONETICS (5 questions)',
+        subInstruction: 'Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation.',
+        displayNum: '1',
+        domain: 'phonetics',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Choose the word whose underlined part is pronounced differently:',
+        options: [
+          { html: '<u>c</u>ommunal', isCorrect: false },
+          { html: '<u>c</u>ulture', isCorrect: false },
+          { html: '<u>c</u>eremony', isCorrect: true },
+          { html: '<u>c</u>ostume', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là <u>c</u>eremony.</strong><br>• <u>c</u>eremony /ˈserəməni/: chữ "c" đứng trước nguyên âm "e" nên được phát âm là <strong>/s/</strong>.<br>• Các từ còn lại đều có chữ "c" phát âm là <strong>/k/</strong>: <u>c</u>ommunal /kəˈmjuːnl/, <u>c</u>ulture /ˈkʌltʃə(r)/, <u>c</u>ostume /ˈkɒstjuːm/.'
+      },
+      {
+        id: 2,
+        part: 'PART I. PHONETICS (5 questions)',
+        displayNum: '2',
+        domain: 'phonetics',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Choose the word whose underlined part is pronounced differently:',
+        options: [
+          { html: 'lo<u>n</u>gevity', isCorrect: true },
+          { html: 'offeri<u>ng</u>', isCorrect: false },
+          { html: 'bondi<u>ng</u>', isCorrect: false },
+          { html: 'li<u>n</u>k', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là lo<u>n</u>gevity.</strong> (Kiến thức trọng tâm Unit 5: phân biệt âm /n/ và /ŋ/).<br>• lo<u>n</u>gevity /lɒnˈdʒevəti/: phát âm là âm mũi chân răng <strong>/n/</strong>.<br>• Các từ còn lại đều phát âm là âm mũi ngạc mềm <strong>/ŋ/</strong>: offeri<u>ng</u> /ˈɒfərɪŋ/, bondi<u>ng</u> /ˈbɒndɪŋ/, và li<u>n</u>k /lɪŋk/ (quy tắc: chữ "n" đứng trước âm /k/ luôn đọc là /ŋ/).'
+      },
+      {
+        id: 3,
+        part: 'PART I. PHONETICS (5 questions)',
+        displayNum: '3',
+        domain: 'phonetics',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Choose the word whose underlined part is pronounced differently:',
+        options: [
+          { html: '<u>pr</u>actice', isCorrect: false },
+          { html: '<u>pr</u>ogram', isCorrect: false },
+          { html: '<u>pr</u>omise', isCorrect: false },
+          { html: '<u>br</u>other', isCorrect: true }
+        ],
+        explanation: '<strong>Đáp án đúng là <u>br</u>other.</strong> (Kiến thức trọng tâm Unit 6: cụm phụ âm đầu /pr/ và /br/).<br>• <u>br</u>other /ˈbrʌðə(r)/: bắt đầu bằng cụm phụ âm hữu thanh <strong>/br/</strong>.<br>• Ba từ còn lại đều bắt đầu bằng cụm phụ âm vô thanh <strong>/pr/</strong>: <u>pr</u>actice /ˈpræktɪs/, <u>pr</u>ogram /ˈprəʊɡræm/, <u>pr</u>omise /ˈprɒmɪs/.'
+      },
+      {
+        id: 4,
+        part: 'PART I. PHONETICS (5 questions)',
+        subInstruction: 'Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress.',
+        displayNum: '4',
+        domain: 'phonetics',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Choose the word that has a different primary stress pattern:',
+        options: [
+          { html: 'worship', isCorrect: false },
+          { html: 'custom', isCorrect: false },
+          { html: 'igloo', isCorrect: false },
+          { html: 'bamboo', isCorrect: true }
+        ],
+        explanation: '<strong>Đáp án đúng là bamboo.</strong><br>• bamboo /ˌbæmˈbuː/: danh từ có nguyên âm đôi dài /uː/ ở âm tiết thứ hai nên trọng âm rơi vào <strong>âm tiết 2</strong>.<br>• Ba từ còn lại là danh từ 2 âm tiết có trọng âm rơi vào <strong>âm tiết 1</strong>: worship /ˈwɜːʃɪp/, custom /ˈkʌstəm/, igloo /ˈɪɡluː/.'
+      },
+      {
+        id: 5,
+        part: 'PART I. PHONETICS (5 questions)',
+        displayNum: '5',
+        domain: 'phonetics',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Choose the word that has a different primary stress pattern:',
+        options: [
+          { html: 'nomadic', isCorrect: true },
+          { html: 'festival', isCorrect: false },
+          { html: 'terraced', isCorrect: false },
+          { html: 'ornament', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là nomadic.</strong><br>• nomadic /nəʊˈmædɪk/: từ có hậu tố "-ic" nên trọng âm rơi vào âm tiết ngay trước nó -> <strong>âm tiết 2</strong>.<br>• Ba từ còn lại có trọng âm rơi vào <strong>âm tiết 1</strong>: festival /ˈfestɪvl/, terraced /ˈterəst/, ornament /ˈɔːnəmənt/.'
+      },
+
+      // PART II. VOCABULARY AND GRAMMAR (6-25, display 1-20)
+      {
+        id: 6,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        subInstruction: 'Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.',
+        displayNum: '1',
+        domain: 'vocab_comm',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'The Tay people in northern Viet Nam often live in large _______ made of wood and bamboo.',
+        options: [
+          { html: 'stilt houses', isCorrect: true },
+          { html: 'igloos', isCorrect: false },
+          { html: 'villas', isCorrect: false },
+          { html: 'apartments', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là stilt houses (nhà sàn).</strong><br>• Ngữ cảnh: Người Tày ở miền Bắc Việt Nam thường sống trong những ngôi <em>nhà sàn</em> lớn làm bằng gỗ và tre.<br>• Các đáp án sai: <em>igloos</em> (lều tuyết vùng Bắc Cực), <em>villas</em> (biệt thự), <em>apartments</em> (căn hộ chung cư).'
+      },
+      {
+        id: 7,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '2',
+        domain: 'vocab_comm',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'In Sa Pa, tourists are always amazed by the beauty of the _______ fields on the mountainsides.',
+        options: [
+          { html: 'coastal', isCorrect: false },
+          { html: 'terraced', isCorrect: true },
+          { html: 'flat', isCorrect: false },
+          { html: 'urban', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là terraced (bậc thang).</strong><br>• Cụm từ cố định Unit 4: <strong>terraced fields</strong> = ruộng bậc thang (trên các sườn núi ở Sa Pa).<br>• Các đáp án sai: <em>coastal</em> (ven biển), <em>flat</em> (bằng phẳng), <em>urban</em> (thuộc đô thị).'
+      },
+      {
+        id: 8,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '3',
+        domain: 'vocab_comm',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'The Rong House is the center of community activities in a village of _______ minority groups in the Central Highlands.',
+        options: [
+          { html: 'ethnic', isCorrect: true },
+          { html: 'native', isCorrect: false },
+          { html: 'modern', isCorrect: false },
+          { html: 'foreign', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là ethnic (dân tộc).</strong><br>• Cụm danh từ chuẩn Unit 4: <strong>ethnic minority groups</strong> = các nhóm dân tộc thiểu số (ở Tây Nguyên - Central Highlands).<br>• Các đáp án sai: <em>native</em> (bản địa), <em>modern</em> (hiện đại), <em>foreign</em> (nước ngoài).'
+      },
+      {
+        id: 9,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '4',
+        domain: 'vocab_comm',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'During Tet, Vietnamese families prepare a tray of five-fruit _______ to place on the ancestral altar.',
+        options: [
+          { html: 'customs', isCorrect: false },
+          { html: 'offerings', isCorrect: true },
+          { html: 'reunions', isCorrect: false },
+          { html: 'contests', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là offerings (lễ vật / đồ cúng).</strong><br>• Cụm từ Unit 5: <strong>a tray of five-fruit offerings</strong> = mâm lễ vật ngũ quả đặt lên bàn thờ tổ tiên (ancestral altar).<br>• Các đáp án sai: <em>customs</em> (phong tục), <em>reunions</em> (cuộc sum họp), <em>contests</em> (cuộc thi).'
+      },
+      {
+        id: 10,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '5',
+        domain: 'vocab_comm',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Releasing live carp into rivers or lakes on the 23rd of the twelfth lunar month is a traditional _______ of Vietnamese people.',
+        options: [
+          { html: 'worship', isCorrect: false },
+          { html: 'practice', isCorrect: true },
+          { html: 'longevity', isCorrect: false },
+          { html: 'costume', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là practice (tập quán / thông lệ).</strong><br>• Cụm từ Unit 5: <strong>traditional practice</strong> = tập quán/thói quen truyền thống (thả cá chép sống vào ngày 23 tháng Chạp).<br>• Các đáp án sai: <em>worship</em> (sự thờ cúng), <em>longevity</em> (sự trường thọ), <em>costume</em> (trang phục).'
+      },
+      {
+        id: 11,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '6',
+        domain: 'vocab_comm',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'In Alaska, local people still use _______ pulled by huskies to travel across the snow in winter.',
+        options: [
+          { html: 'dogsleds', isCorrect: true },
+          { html: 'wooden boats', isCorrect: false },
+          { html: 'bicycles', isCorrect: false },
+          { html: 'motorbikes', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là dogsleds (xe trượt tuyết chó kéo).</strong><br>• Dấu hiệu nhận biết: <em>"pulled by huskies to travel across the snow"</em> (được kéo bởi chó husky để đi trên tuyết).<br>• Các đáp án sai: <em>wooden boats</em> (thuyền gỗ), <em>bicycles</em> (xe đạp), <em>motorbikes</em> (xe máy).'
+      },
+      {
+        id: 12,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '7',
+        domain: 'vocab_comm',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Online learning allows students to study _______ at their own pace without going to school every day.',
+        options: [
+          { html: 'traditionally', isCorrect: false },
+          { html: 'independently', isCorrect: true },
+          { html: 'physically', isCorrect: false },
+          { html: 'hurriedly', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là independently (một cách độc lập / tự chủ).</strong><br>• Ngữ cảnh Unit 6: Học trực tuyến cho phép học sinh học tập <em>một cách tự chủ</em> theo tốc độ riêng (at their own pace).<br>• Các đáp án sai: <em>traditionally</em> (một cách truyền thống), <em>physically</em> (về mặt thể chất), <em>hurriedly</em> (vội vã).'
+      },
+      {
+        id: 13,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '8',
+        domain: 'grammar_quant_art',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'How _______ ethnic groups are there in Viet Nam? – There are 54.',
+        options: [
+          { html: 'much', isCorrect: false },
+          { html: 'many', isCorrect: true },
+          { html: 'little', isCorrect: false },
+          { html: 'a little', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là many.</strong><br>• Công thức: <strong>How many + danh từ đếm được số nhiều</strong> (<em>ethnic groups</em> có "s" -> đếm được số nhiều).<br>• Các đáp án sai: <em>much, little, a little</em> chỉ đi với danh từ không đếm được.'
+      },
+      {
+        id: 14,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '9',
+        domain: 'grammar_quant_art',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'There is only _______ five-colour sticky rice left on the plate. Would you like to try it?',
+        options: [
+          { html: 'a few', isCorrect: false },
+          { html: 'many', isCorrect: false },
+          { html: 'a little', isCorrect: true },
+          { html: 'few', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là a little.</strong><br>• Phân tích: <em>five-colour sticky rice</em> (xôi ngũ sắc) là <strong>danh từ không đếm được</strong> -> loại <em>a few</em> và <em>many</em>.<br>• Trong câu có từ <em>"only"</em> và lời mời tích cực <em>"Would you like to try it?"</em> (vẫn còn một ít đủ để thử) nên dùng <strong>a little</strong> (thay vì <em>few</em> vừa sai loại từ vừa mang nghĩa phủ định gần như hết).'
+      },
+      {
+        id: 15,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '10',
+        domain: 'grammar_quant_art',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: '_______ is the most important festival for the Khmer people in southern Viet Nam? – Ok Om Bok Festival.',
+        options: [
+          { html: 'Where', isCorrect: false },
+          { html: 'When', isCorrect: false },
+          { html: 'Which', isCorrect: true },
+          { html: 'Whose', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là Which (Lễ hội nào).</strong><br>• Câu trả lời nêu tên cụ thể một lễ hội trong các lễ hội của người Khmer (<em>Ok Om Bok Festival</em>) nên dùng từ để hỏi lựa chọn <strong>Which</strong>.<br>• Các đáp án sai: <em>Where</em> (ở đâu), <em>When</em> (khi nào), <em>Whose</em> (của ai).'
+      },
+      {
+        id: 16,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '11',
+        domain: 'grammar_quant_art',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: '_______ do the H\'Mong people celebrate their New Year? – Usually in late November or early December.',
+        options: [
+          { html: 'How many', isCorrect: false },
+          { html: 'When', isCorrect: true },
+          { html: 'What', isCorrect: false },
+          { html: 'Who', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là When (Khi nào).</strong><br>• Câu trả lời chỉ mốc thời gian: <em>"Usually in late November or early December"</em> (Thường vào cuối tháng 11 hoặc đầu tháng 12) -> phải hỏi bằng <strong>When</strong>.'
+      },
+      {
+        id: 17,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '12',
+        domain: 'grammar_quant_art',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'In Viet Nam, _______ children often receive lucky money in red envelopes during Tet.',
+        options: [
+          { html: 'a', isCorrect: false },
+          { html: 'an', isCorrect: false },
+          { html: 'the', isCorrect: false },
+          { html: 'Ø', isCorrect: true }
+        ],
+        explanation: '<strong>Đáp án đúng là Ø (không dùng mạo từ).</strong><br>• Quy tắc mạo từ Unit 5: Trước danh từ đếm được số nhiều (<em>children</em>) mang nghĩa <strong>nói chung</strong> (trẻ em ở Việt Nam nói chung, không xác định nhóm cụ thể nào) thì dùng <strong>mạo từ rỗng (Ø)</strong>.'
+      },
+      {
+        id: 18,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '13',
+        domain: 'grammar_quant_art',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'My family has _______ tradition of gathering at my grandparents\' house on the first day of Lunar New Year.',
+        options: [
+          { html: 'a', isCorrect: true },
+          { html: 'an', isCorrect: false },
+          { html: 'Ø', isCorrect: false },
+          { html: 'those', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là a.</strong><br>• Cấu trúc Unit 5: <strong>have a tradition of + V-ing</strong> (có một truyền thống làm gì). Danh từ <em>tradition</em> số ít bắt đầu bằng phụ âm /t/ nên dùng mạo từ <strong>a</strong>.'
+      },
+      {
+        id: 19,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '14',
+        domain: 'grammar_quant_art',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'Visiting pagodas at the beginning of the year is a good way to pray for _______ health and luck.',
+        options: [
+          { html: 'a', isCorrect: false },
+          { html: 'an', isCorrect: false },
+          { html: 'the', isCorrect: false },
+          { html: 'Ø', isCorrect: true }
+        ],
+        explanation: '<strong>Đáp án đúng là Ø (không dùng mạo từ).</strong><br>• Quy tắc mạo từ Unit 5: Trước các danh từ trừu tượng, không đếm được mang nghĩa chung chung như <em>health</em> (sức khỏe) và <em>luck</em> (may mắn), ta <strong>không dùng mạo từ (Ø)</strong>.'
+      },
+      {
+        id: 20,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '15',
+        domain: 'grammar_cond_fut',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'If you _______ to Ha Giang in autumn, you will see blooming buckwheat flowers everywhere.',
+        options: [
+          { html: 'go', isCorrect: true },
+          { html: 'went', isCorrect: false },
+          { html: 'will go', isCorrect: false },
+          { html: 'goes', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là go.</strong><br>• Cấu trúc <strong>Câu điều kiện loại 1 (Unit 6)</strong>: <code>If + S + V(hiện tại đơn), S + will + V(nguyên thể)</code>.<br>• Chủ ngữ là <em>you</em> nên động từ ở mệnh đề <em>If</em> chia nguyên thể là <strong>go</strong> (tuyệt đối không dùng <em>will go</em> trong mệnh đề <em>If</em>).'
+      },
+      {
+        id: 21,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '16',
+        domain: 'grammar_cond_fut',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'Unless we _______ our traditional crafts, they will disappear in the future.',
+        options: [
+          { html: 'don\'t preserve', isCorrect: false },
+          { html: 'preserve', isCorrect: true },
+          { html: 'preserved', isCorrect: false },
+          { html: 'will preserve', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là preserve.</strong><br>• Quy tắc <strong>Unless = If ... not</strong> (Trừ khi / Nếu không). Bản thân <em>Unless</em> đã mang nghĩa phủ định nên mệnh đề sau <em>Unless</em> phải chia ở <strong>thể khẳng định thì Hiện tại đơn</strong>.<br>• Chủ ngữ <em>we</em> -> dùng <strong>preserve</strong> (không dùng <em>don\'t preserve</em> vì sẽ thành phủ định kép sai nghĩa).'
+      },
+      {
+        id: 22,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '17',
+        domain: 'grammar_cond_fut',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'I think people in the future _______ more online classes instead of traditional classrooms.',
+        options: [
+          { html: 'take', isCorrect: false },
+          { html: 'took', isCorrect: false },
+          { html: 'will take', isCorrect: true },
+          { html: 'are taking', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là will take.</strong><br>• Dấu hiệu nhận biết <strong>Thì Tương lai đơn (Unit 6)</strong>: có động từ chỉ quan điểm/dự đoán <em>"I think"</em> và trạng từ thời gian <em>"in the future"</em> -> dùng <strong>will + V(nguyên thể) = will take</strong>.'
+      },
+      {
+        id: 23,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '18',
+        domain: 'vocab_comm',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Young people in mountainous areas are trying to _______ their cultural identity while modernizing their lives.',
+        options: [
+          { html: 'maintain', isCorrect: true },
+          { html: 'chase', isCorrect: false },
+          { html: 'release', isCorrect: false },
+          { html: 'admire', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là maintain (duy trì / gìn giữ).</strong><br>• Cụm từ cố định Unit 5–6: <strong>maintain cultural identity</strong> = duy trì bản sắc văn hóa.<br>• Các đáp án sai: <em>chase</em> (xua đuổi), <em>release</em> (thả ra), <em>admire</em> (ngưỡng mộ).'
+      },
+      {
+        id: 24,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '19',
+        domain: 'vocab_comm',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'We hang decorative items like red lanterns and _______ trees in front of our house to welcome Tet.',
+        options: [
+          { html: 'bamboo', isCorrect: false },
+          { html: 'kumquat', isCorrect: true },
+          { html: 'sticky', isCorrect: false },
+          { html: 'communal', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là kumquat (cây quất).</strong><br>• Từ vựng Unit 5: <strong>kumquat trees</strong> = những cây quất cảnh trưng bày dịp Tết.<br>• Các đáp án sai: <em>bamboo</em> (cây tre), <em>sticky</em> (dẻo/dính), <em>communal</em> (thuộc cộng đồng).'
+      },
+      {
+        id: 25,
+        part: 'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        displayNum: '20',
+        domain: 'grammar_cond_fut',
+        errorType: 'Ẩu / Thiếu tập trung (Careless Mistakes)',
+        prompt: '_______ your sister attend the tribal dance performance with us tonight?',
+        options: [
+          { html: 'Do', isCorrect: false },
+          { html: 'Does', isCorrect: false },
+          { html: 'Will', isCorrect: true },
+          { html: 'Is', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là Will.</strong><br>• Dấu hiệu thời gian: <em>"tonight"</em> (tối nay – hành động sẽ diễn ra trong tương lai gần) kết hợp với động từ nguyên thể <em>"attend"</em> -> dùng trợ động từ thì Tương lai đơn <strong>Will</strong>.'
+      },
+
+      // PART III. COMMUNICATION & ERROR IDENTIFICATION (26-30)
+      {
+        id: 26,
+        part: 'PART III. COMMUNICATION & ERROR IDENTIFICATION (5 questions)',
+        subInstruction: 'Mark the letter A, B, C, or D to indicate the most suitable response to complete each of the following exchanges.',
+        displayNum: '1',
+        domain: 'vocab_comm',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Mai: "What a beautiful traditional costume you are wearing, Hoa!"<br>Hoa: "_______"',
+        options: [
+          { html: 'That\'s a great idea.', isCorrect: false },
+          { html: 'Thank you. It\'s from my hometown.', isCorrect: true },
+          { html: 'You\'re welcome.', isCorrect: false },
+          { html: 'Never mind.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "Thank you. It\'s from my hometown."</strong><br>• Mai khen trang phục truyền thống của Hoa đẹp (<em>"What a beautiful traditional costume..."</em>). Khi nhận lời khen, cách đáp lịch sự nhất là cảm ơn: <em>"Cảm ơn bạn. Nó được mang từ quê mình lên đấy."</em><br>• Các đáp án sai: <em>That\'s a great idea</em> (đáp lại lời đề nghị), <em>You\'re welcome</em> (đáp lại lời cảm ơn), <em>Never mind</em> (đáp lại lời xin lỗi).'
+      },
+      {
+        id: 27,
+        part: 'PART III. COMMUNICATION & ERROR IDENTIFICATION (5 questions)',
+        displayNum: '2',
+        domain: 'vocab_comm',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Tom: "Do you think robots will replace teachers in the future?"<br>Nam: "_______"',
+        options: [
+          { html: 'I don\'t think so. Teachers help students develop social skills too.', isCorrect: true },
+          { html: 'Yes, I went there yesterday.', isCorrect: false },
+          { html: 'No, I haven\'t done my homework.', isCorrect: false },
+          { html: 'That\'s very kind of you.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "I don\'t think so. Teachers help students develop social skills too."</strong><br>• Tom hỏi xin ý kiến dự đoán: <em>"Cậu có nghĩ robot sẽ thay thế giáo viên trong tương lai không?"</em>. Nam bày tỏ quan điểm phù hợp: <em>"Mình không nghĩ vậy. Giáo viên còn giúp học sinh phát triển các kỹ năng xã hội nữa."</em>'
+      },
+      {
+        id: 28,
+        part: 'PART III. COMMUNICATION & ERROR IDENTIFICATION (5 questions)',
+        subInstruction: 'Mark the letter A, B, C, or D to indicate the underlined part that needs correction in each of the following questions.',
+        displayNum: '1 (Error)',
+        domain: 'grammar_quant_art',
+        errorType: 'Thiếu Kỹ năng làm bài (Skill Deficit)',
+        prompt: 'How <u>much</u> traditional <u>musical instruments</u> <u>does</u> the Ede ethnic group <u>have</u>?',
+        options: [
+          { html: 'much', isCorrect: true },
+          { html: 'musical instruments', isCorrect: false },
+          { html: 'does', isCorrect: false },
+          { html: 'have', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án cần sửa là much -> sửa thành many.</strong><br>• Vì <em>traditional musical instruments</em> (các nhạc cụ truyền thống) là <strong>danh từ đếm được số nhiều</strong> nên phải hỏi số lượng bằng <strong>How many</strong>, không dùng <em>How much</em>.'
+      },
+      {
+        id: 29,
+        part: 'PART III. COMMUNICATION & ERROR IDENTIFICATION (5 questions)',
+        displayNum: '2 (Error)',
+        domain: 'grammar_quant_art',
+        errorType: 'Thiếu Kỹ năng làm bài (Skill Deficit)',
+        prompt: '<u>The</u> Vietnamese people <u>often</u> visit their <u>relatives</u> and friends <u>during</u> Tet.',
+        options: [
+          { html: 'The', isCorrect: true },
+          { html: 'often', isCorrect: false },
+          { html: 'relatives', isCorrect: false },
+          { html: 'during', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án cần sửa là The -> bỏ "The" (dùng mạo từ rỗng Ø).</strong><br>• Khi nói về người Việt Nam nói chung (<em>Vietnamese people</em> - danh từ số nhiều không xác định cụ thể nhóm nào), ta không dùng mạo từ <em>The</em> phía trước.'
+      },
+      {
+        id: 30,
+        part: 'PART III. COMMUNICATION & ERROR IDENTIFICATION (5 questions)',
+        displayNum: '3 (Error)',
+        domain: 'grammar_cond_fut',
+        errorType: 'Thiếu Kỹ năng làm bài (Skill Deficit)',
+        prompt: 'If she <u>will come</u> to <u>the</u> festival tomorrow, she <u>will enjoy</u> many <u>folk games</u>.',
+        options: [
+          { html: 'will come', isCorrect: true },
+          { html: 'the', isCorrect: false },
+          { html: 'will enjoy', isCorrect: false },
+          { html: 'folk games', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án cần sửa là will come -> sửa thành comes.</strong><br>• Trong <strong>Câu điều kiện loại 1</strong>, mệnh đề chứa <em>If</em> luôn chia ở <strong>thì Hiện tại đơn</strong> (không bao giờ dùng <em>will</em> trong mệnh đề <em>If</em>). Chủ ngữ <em>she</em> số ít nên động từ chia là <strong>comes</strong>.'
+      },
+
+      // PART IV. READING - CLOZE (31-35)
+      {
+        id: 31,
+        part: 'PART IV. READING (10 questions)',
+        readingGroup: 'cloze',
+        displayNum: '31',
+        domain: 'reading',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Choose the correct word for blank <strong>(31)</strong>: "...to chase (31) _______ bad luck from the old year."',
+        options: [
+          { html: 'away', isCorrect: true },
+          { html: 'up', isCorrect: false },
+          { html: 'after', isCorrect: false },
+          { html: 'for', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là away.</strong><br>• Cụm động từ cố định (Phrasal verb) Unit 5: <strong>chase away</strong> = xua đuổi (xua đuổi những điều xui xẻo của năm cũ).'
+      },
+      {
+        id: 32,
+        part: 'PART IV. READING (10 questions)',
+        readingGroup: 'cloze',
+        displayNum: '32',
+        domain: 'reading',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Choose the correct word for blank <strong>(32)</strong>: "...it is a (32) _______ for people to visit their relatives, teachers, and friends..."',
+        options: [
+          { html: 'custom', isCorrect: true },
+          { html: 'costume', isCorrect: false },
+          { html: 'lifestyle', isCorrect: false },
+          { html: 'statue', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là custom (phong tục).</strong><br>• Cấu trúc: <strong>It is a custom for somebody to do something</strong> = Đó là một phong tục đối với ai khi làm gì (đi thăm họ hàng, thầy cô, bạn bè dịp Tết).<br>• Lưu ý bẫy từ dễ nhầm: <em>costume</em> là trang phục, còn <em>custom</em> mới là phong tục.'
+      },
+      {
+        id: 33,
+        part: 'PART IV. READING (10 questions)',
+        readingGroup: 'cloze',
+        displayNum: '33',
+        domain: 'reading',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Choose the correct word for blank <strong>(33)</strong>: "...which symbolizes good fortune and (33) _______ for the elderly."',
+        options: [
+          { html: 'reunion', isCorrect: false },
+          { html: 'longevity', isCorrect: true },
+          { html: 'offering', isCorrect: false },
+          { html: 'ceremony', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là longevity (sự trường thọ).</strong><br>• Dựa vào từ khóa phía sau: <em>"for the elderly"</em> (dành cho người cao tuổi) -> tiền lì xì tượng trưng cho sự may mắn và <strong>trường thọ (longevity)</strong>.'
+      },
+      {
+        id: 34,
+        part: 'PART IV. READING (10 questions)',
+        readingGroup: 'cloze',
+        displayNum: '34',
+        domain: 'reading',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Choose the correct word for blank <strong>(34)</strong>: "...it is also a special occasion for family (34) _______ and expressing respect to ancestors."',
+        options: [
+          { html: 'bonding', isCorrect: true },
+          { html: 'weaving', isCorrect: false },
+          { html: 'herding', isCorrect: false },
+          { html: 'worshipping', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là bonding.</strong><br>• Cụm từ cố định Unit 5: <strong>family bonding</strong> = sự gắn kết tình cảm gia đình.<br>• Các đáp án sai: <em>weaving</em> (dệt vải), <em>herding</em> (chăn thả gia súc), <em>worshipping</em> (thờ cúng).'
+      },
+      {
+        id: 35,
+        part: 'PART IV. READING (10 questions)',
+        readingGroup: 'cloze',
+        displayNum: '35',
+        domain: 'reading',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'Choose the correct word for blank <strong>(35)</strong>: "If you visit Viet Nam during this time, you (35) _______ experience a warm and festive atmosphere..."',
+        options: [
+          { html: 'would', isCorrect: false },
+          { html: 'will', isCorrect: true },
+          { html: 'did', isCorrect: false },
+          { html: 'are', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là will.</strong><br>• Đây là <strong>Câu điều kiện loại 1</strong>: mệnh đề <em>If</em> chia hiện tại đơn (<em>If you visit...</em>), nên mệnh đề chính dùng <strong>will + V(nguyên thể) = will experience</strong>.'
+      },
+
+      // PART IV. READING - COMPREHENSION (36-40)
+      {
+        id: 36,
+        part: 'PART IV. READING (10 questions)',
+        readingGroup: 'comp',
+        displayNum: '36',
+        domain: 'reading',
+        errorType: 'Thiếu Kỹ năng làm bài (Skill Deficit)',
+        prompt: 'Where do the Inuit people mainly live?',
+        options: [
+          { html: 'In the tropical forests of South America.', isCorrect: false },
+          { html: 'In the Arctic regions of Greenland, Canada, and Alaska.', isCorrect: true },
+          { html: 'In the mountainous provinces of northern Viet Nam.', isCorrect: false },
+          { html: 'In the desert areas of Australia.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "In the Arctic regions of Greenland, Canada, and Alaska."</strong><br>• Kỹ năng Scanning từ khóa <em>"live / Inuit"</em> ở câu đầu tiên đoạn 1: <em>"The Inuit are a group of culturally similar indigenous peoples inhabiting the Arctic regions of Greenland, Canada, and Alaska."</em>'
+      },
+      {
+        id: 37,
+        part: 'PART IV. READING (10 questions)',
+        readingGroup: 'comp',
+        displayNum: '37',
+        domain: 'reading',
+        errorType: 'Thiếu Kỹ năng làm bài (Skill Deficit)',
+        prompt: 'What were igloos made of?',
+        options: [
+          { html: 'Wood and bamboo', isCorrect: false },
+          { html: 'Bricks and stone', isCorrect: false },
+          { html: 'Blocks of snow', isCorrect: true },
+          { html: 'Animal skins', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "Blocks of snow".</strong><br>• Kỹ năng Scanning từ khóa <em>"igloos"</em> ở câu 3 đoạn 1: <em>"...they built temporary shelters out of blocks of snow called igloos..."</em> (họ dựng những nơi trú ẩn tạm thời bằng các khối tuyết gọi là lều tuyết igloo).'
+      },
+      {
+        id: 38,
+        part: 'PART IV. READING (10 questions)',
+        readingGroup: 'comp',
+        displayNum: '38',
+        domain: 'reading',
+        errorType: 'Thiếu Kỹ năng làm bài (Skill Deficit)',
+        prompt: 'The word "they" in paragraph 1 refers to _______.',
+        options: [
+          { html: 'seals', isCorrect: false },
+          { html: 'igloos', isCorrect: false },
+          { html: 'the Inuit', isCorrect: true },
+          { html: 'kayaks', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "the Inuit".</strong><br>• Đọc câu chứa từ <em>"they"</em> ở cuối đoạn 1: <em>"To travel across the frozen landscape, <strong>they</strong> relied on dogsleds and kayaks."</em> (Để di chuyển qua vùng đất đóng băng, <strong>họ</strong> dựa vào xe trượt tuyết chó kéo và thuyền kayak). Chủ thể thực hiện hành động chính là người Inuit.'
+      },
+      {
+        id: 39,
+        part: 'PART IV. READING (10 questions)',
+        readingGroup: 'comp',
+        displayNum: '39',
+        domain: 'reading',
+        errorType: 'Thiếu Kỹ năng làm bài (Skill Deficit)',
+        prompt: 'How has the Inuit lifestyle changed today?',
+        options: [
+          { html: 'They no longer speak their native languages.', isCorrect: false },
+          { html: 'They live in modern houses and use snowmobiles.', isCorrect: true },
+          { html: 'They still use dogsleds as their only means of transport.', isCorrect: false },
+          { html: 'They completely forgot their hunting and carving skills.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "They live in modern houses and use snowmobiles."</strong><br>• Dẫn chứng đoạn 2: <em>"Most Inuit people live in modern wooden houses in permanent settlements rather than igloos. Snowmobiles have largely replaced dogsleds..."</em><br>• Các đáp án khác sai vì bài đọc khẳng định họ vẫn nói tiếng mẹ đẻ (<em>continue to speak their native languages</em>) và truyền lại kỹ năng săn bắn, chạm khắc.'
+      },
+      {
+        id: 40,
+        part: 'PART IV. READING (10 questions)',
+        readingGroup: 'comp',
+        displayNum: '40',
+        domain: 'reading',
+        errorType: 'Thiếu Kỹ năng làm bài (Skill Deficit)',
+        prompt: 'What is the main idea of the passage?',
+        options: [
+          { html: 'How to build a warm igloo in winter.', isCorrect: false },
+          { html: 'The traditional and modern lifestyle of the Inuit people.', isCorrect: true },
+          { html: 'Why snowmobiles are better than dogsleds.', isCorrect: false },
+          { html: 'Modern education systems in Canada and Alaska.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "The traditional and modern lifestyle of the Inuit people."</strong><br>• Kỹ năng Skimming ý chính toàn bài: Đoạn 1 miêu tả lối sống truyền thống (<em>Traditionally, the Inuit lived a nomadic lifestyle...</em>), đoạn 2 miêu tả lối sống hiện đại ngày nay (<em>Today, the lifestyle of the Inuit has changed significantly...</em>). Các đáp án khác chỉ là chi tiết nhỏ.'
+      },
+
+      // PART V. WRITING (41-50)
+      {
+        id: 41,
+        part: 'PART V. WRITING (10 questions)',
+        subInstruction: 'Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to each of the following questions (41–45).',
+        displayNum: '41',
+        domain: 'writing',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'Leave early, or we will miss the opening ceremony of the festival.',
+        options: [
+          { html: 'If we leave early, we will miss the opening ceremony of the festival.', isCorrect: false },
+          { html: 'If we don\'t leave early, we will miss the opening ceremony of the festival.', isCorrect: true },
+          { html: 'Unless we don\'t leave early, we will miss the opening ceremony of the festival.', isCorrect: false },
+          { html: 'If we didn\'t leave early, we would miss the opening ceremony of the festival.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "If we don\'t leave early, we will miss the opening ceremony of the festival."</strong><br>• Công thức chuyển đổi câu mệnh lệnh với <em>"or"</em> sang Câu điều kiện loại 1:<br><code>V(nguyên thể) + O, or + S + will + V</code> &hArr; <code>If + S + don\'t/doesn\'t + V, S + will + V</code>.<br>• Nghĩa: Hãy đi sớm, nếu không chúng ta sẽ lỡ lễ khai mạc &hArr; Nếu chúng ta không đi sớm, chúng ta sẽ lỡ lễ khai mạc.'
+      },
+      {
+        id: 42,
+        part: 'PART V. WRITING (10 questions)',
+        displayNum: '42',
+        domain: 'writing',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'Unless you practice speaking English every day, you won\'t improve your fluency.',
+        options: [
+          { html: 'If you practice speaking English every day, you won\'t improve your fluency.', isCorrect: false },
+          { html: 'If you don\'t practice speaking English every day, you will improve your fluency.', isCorrect: false },
+          { html: 'If you don\'t practice speaking English every day, you won\'t improve your fluency.', isCorrect: true },
+          { html: 'Unless you don\'t practice speaking English every day, you will improve your fluency.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "If you don\'t practice speaking English every day, you won\'t improve your fluency."</strong><br>• Quy tắc: <strong>Unless + S + V(khẳng định)</strong> = <strong>If + S + don\'t/doesn\'t + V(nguyên thể)</strong>.<br>• Chuyển <em>"Unless you practice..."</em> thành <em>"If you don\'t practice..."</em> và giữ nguyên vế sau <em>"you won\'t improve your fluency"</em>.'
+      },
+      {
+        id: 43,
+        part: 'PART V. WRITING (10 questions)',
+        displayNum: '43',
+        domain: 'writing',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'There are 54 ethnic groups in Viet Nam.',
+        options: [
+          { html: 'Viet Nam has 54 ethnic groups.', isCorrect: true },
+          { html: 'Viet Nam is having 54 ethnic groups.', isCorrect: false },
+          { html: 'There is 54 ethnic groups in Viet Nam.', isCorrect: false },
+          { html: '54 ethnic groups lives in Viet Nam.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "Viet Nam has 54 ethnic groups."</strong><br>• Cấu trúc tương đương: <code>There are + N + in + địa điểm</code> &hArr; <code>Địa điểm + has + N</code> (nêu sự thật hiển nhiên ở Hiện tại đơn, chủ ngữ <em>Viet Nam</em> số ít dùng <strong>has</strong>).'
+      },
+      {
+        id: 44,
+        part: 'PART V. WRITING (10 questions)',
+        displayNum: '44',
+        domain: 'writing',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'Vietnamese people have the custom of worshipping their ancestors.',
+        options: [
+          { html: 'It is a custom for Vietnamese people to worship their ancestors.', isCorrect: true },
+          { html: 'Vietnamese people rarely worship their ancestors.', isCorrect: false },
+          { html: 'Worshipping ancestors is an unusual habit in Viet Nam.', isCorrect: false },
+          { html: 'Vietnamese people are forced to worship their ancestors.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "It is a custom for Vietnamese people to worship their ancestors."</strong><br>• Cấu trúc viết lại câu Unit 5: <code>S + have the custom of + V-ing</code> &hArr; <code>It is a custom for + S + to + V(nguyên thể)</code>.'
+      },
+      {
+        id: 45,
+        part: 'PART V. WRITING (10 questions)',
+        displayNum: '45',
+        domain: 'writing',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'We don\'t have much time left to prepare for the traditional dance contest.',
+        options: [
+          { html: 'We have a few time left to prepare for the traditional dance contest.', isCorrect: false },
+          { html: 'We have little time left to prepare for the traditional dance contest.', isCorrect: true },
+          { html: 'We have many time left to prepare for the traditional dance contest.', isCorrect: false },
+          { html: 'We have a lot of time left to prepare for the traditional dance contest.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "We have little time left to prepare for the traditional dance contest."</strong><br>• <em>Time</em> (thời gian) là danh từ không đếm được -> loại <em>a few</em> và <em>many</em>.<br>• Câu gốc <em>"don\'t have much time"</em> (không có nhiều thời gian / còn rất ít thời gian) đồng nghĩa với <strong>have little time</strong> (mang nghĩa rất ít, gần như không đủ).'
+      },
+      {
+        id: 46,
+        part: 'PART V. WRITING (10 questions)',
+        subInstruction: 'Mark the letter A, B, C, or D to indicate the meaningful sentence made from the given cues (46–50).',
+        displayNum: '46',
+        domain: 'writing',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'How / far / it / from / city center / the / ethnic village?',
+        options: [
+          { html: 'How far is it from the city center to the ethnic village?', isCorrect: true },
+          { html: 'How far it is from the city center to the ethnic village?', isCorrect: false },
+          { html: 'How far does it from the city center to the ethnic village?', isCorrect: false },
+          { html: 'How far is it from city center to ethnic village?', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "How far is it from the city center to the ethnic village?"</strong><br>• Cấu trúc hỏi khoảng cách: <code>How far is it from A to B?</code> (đảo trợ động từ <em>is</em> lên trước chủ ngữ giả <em>it</em>, và dùng mạo từ xác định <em>the</em> trước <em>city center</em> và <em>ethnic village</em>).'
+      },
+      {
+        id: 47,
+        part: 'PART V. WRITING (10 questions)',
+        displayNum: '47',
+        domain: 'writing',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'In / Viet Nam, / people / often / go / pagoda / pray / health / happiness.',
+        options: [
+          { html: 'In Viet Nam, people often go to the pagoda to pray for health and happiness.', isCorrect: true },
+          { html: 'In the Viet Nam, people often go to pagoda to pray for health and happiness.', isCorrect: false },
+          { html: 'In Viet Nam, people often go to pagoda praying for a health and happiness.', isCorrect: false },
+          { html: 'In Viet Nam, people often go to the pagoda to pray with the health and happiness.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "In Viet Nam, people often go to the pagoda to pray for health and happiness."</strong><br>• Các điểm ngữ pháp chuẩn xác:<br>1. Tên quốc gia <em>Viet Nam</em> không có <em>the</em>.<br>2. Cụm từ: <strong>go to the pagoda</strong> (đi lễ chùa).<br>3. Chỉ mục đích dùng <strong>to + V</strong> và giới từ <strong>pray for + N</strong> (cầu nguyện cho sức khỏe và hạnh phúc).'
+      },
+      {
+        id: 48,
+        part: 'PART V. WRITING (10 questions)',
+        displayNum: '48',
+        domain: 'writing',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'If / technology / continue / develop, / online learning / become / more popular.',
+        options: [
+          { html: 'If technology continues to develop, online learning will become more popular.', isCorrect: true },
+          { html: 'If technology will continue to develop, online learning becomes more popular.', isCorrect: false },
+          { html: 'If technology continue to develop, online learning will become more popular.', isCorrect: false },
+          { html: 'If technology continued to develop, online learning will become more popular.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "If technology continues to develop, online learning will become more popular."</strong><br>• Câu điều kiện loại 1: Mệnh đề <em>If</em> có chủ ngữ không đếm được số ít <em>technology</em> nên động từ chia hiện tại đơn thêm "-s": <strong>continues</strong> (+ <em>to develop</em>); mệnh đề chính dùng thì tương lai đơn <strong>will become</strong>.'
+      },
+      {
+        id: 49,
+        part: 'PART V. WRITING (10 questions)',
+        displayNum: '49',
+        domain: 'writing',
+        errorType: 'Hổng kiến thức nền (Knowledge Gap)',
+        prompt: 'Ethnic minority women / often / weave / colorful / clothes / hand.',
+        options: [
+          { html: 'Ethnic minority women often weave colorful clothes by hand.', isCorrect: true },
+          { html: 'Ethnic minority women often weaves colorful clothes with hand.', isCorrect: false },
+          { html: 'Ethnic minority women often weaving colorful clothes by hand.', isCorrect: false },
+          { html: 'Ethnic minority women often weave colorful clothes in hand.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "Ethnic minority women often weave colorful clothes by hand."</strong><br>• Chủ ngữ <em>women</em> là danh từ số nhiều -> động từ <strong>weave</strong> giữ nguyên thể.<br>• Cụm giới từ cố định: <strong>by hand</strong> = làm thủ công / bằng tay (không dùng <em>with hand</em> hay <em>in hand</em>).'
+      },
+      {
+        id: 50,
+        part: 'PART V. WRITING (10 questions)',
+        displayNum: '50',
+        domain: 'writing',
+        errorType: 'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)',
+        prompt: 'Many / young people / enjoy / eat / street food / because / it / delicious / cheap.',
+        options: [
+          { html: 'Many young people enjoy eating street food because it is delicious and cheap.', isCorrect: true },
+          { html: 'Many young people enjoy to eat street food because it is delicious and cheap.', isCorrect: false },
+          { html: 'Many young people enjoy eating street food because of it is delicious and cheap.', isCorrect: false },
+          { html: 'Many young people enjoy eat street food because it was delicious and cheap.', isCorrect: false }
+        ],
+        explanation: '<strong>Đáp án đúng là "Many young people enjoy eating street food because it is delicious and cheap."</strong><br>• Sau động từ <em>enjoy</em> bắt buộc dùng <strong>V-ing (eating)</strong>.<br>• Sau liên từ <em>because</em> là một mệnh đề hoàn chỉnh (<code>S + V</code>): <strong>because it is delicious and cheap</strong> (còn <em>because of</em> chỉ đi với cụm danh từ/V-ing).'
+      }
+    ];
+
+    const KNOWLEDGE_DOMAINS = [
+      { key: 'phonetics', label: '1. Phát âm & Trọng âm (Phonetics & Stress)', advice: 'Ôn lại quy tắc phát âm chữ "c" (/k/ vs /s/), âm mũi /n/ vs /ŋ/ (Unit 5), cụm phụ âm /pr/ vs /br/ (Unit 6) và quy tắc đánh trọng âm từ 2–3 âm tiết.' },
+      { key: 'vocab_comm', label: '2. Từ vựng & Giao tiếp (Unit 4 – 5 – 6)', advice: 'Hệ thống lại từ vựng theo 3 chủ đề: Ethnic Groups (stilt house, terraced fields), Customs & Traditions (offerings, longevity, family bonding) và Lifestyles (dogsled, independently).' },
+      { key: 'grammar_quant_art', label: '3. Ngữ pháp: Lượng từ, Mạo từ & Từ hỏi', advice: 'Phân biệt kỹ danh từ đếm được/không đếm được để chọn much/many/a little/a few và nắm chắc quy tắc mạo từ rỗng (Ø) trước danh từ số nhiều/trừu tượng nói chung.' },
+      { key: 'grammar_cond_fut', label: '4. Ngữ pháp: Tương lai đơn & Câu điều kiện loại 1', advice: 'Ghi nhớ tuyệt đối: không dùng "will" trong mệnh đề If/Unless; công thức If + S + V(hiện tại đơn), S + will + V(nguyên thể).' },
+      { key: 'reading', label: '5. Kỹ năng Đọc điền & Đọc hiểu (Reading)', advice: 'Luyện chiến thuật gạch chân từ khóa (Keywords) trong câu hỏi trước khi quét (Scan) thông tin trên đoạn văn, tránh đọc dịch từng từ gây mất thời gian và dễ mắc bẫy.' },
+      { key: 'writing', label: '6. Kỹ năng Viết & Chuyển đổi câu (Writing)', advice: 'Luyện viết lại câu đồng nghĩa giữa Or <-> If...not, Unless <-> If...not, There are <-> Have, và kiểm tra kỹ giới từ (by hand, pray for) khi dựng câu.' }
+    ];
+
+    // =========================================================================
+    // 4. FISHER-YATES SHUFFLE & RENDER ENGINE
+    // =========================================================================
+    function shuffleArray(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    let preparedQuestions = [];
+    let userSelections = {}; // { questionId: optionIndexInPrepared }
+    let isSubmitted = false;
+
+    function initQuiz() {
+      preparedQuestions = QUESTIONS.map(q => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+      renderQuiz();
+    }
+
+    function renderQuestionHTML(q) {
+      const optsHTML = q.shuffledOptions.map((opt, idx) => `
+        <button type="button"
+                class="option-btn"
+                id="btn-q${q.id}-opt${idx}"
+                onclick="selectOption(${q.id}, ${idx})">
+          <span class="opt-letter">${LETTERS[idx]}</span>
+          <span class="opt-content">${opt.html}</span>
+        </button>
+      `).join('');
+
+      return `
+        <div class="question-box" id="qbox-${q.id}">
+          <div class="question-title-row">
+            <span class="q-number-badge" id="qbadge-${q.id}">Câu ${q.displayNum}</span>
+            <div class="q-text">${q.prompt}</div>
+          </div>
+          <div class="options-grid">
+            ${optsHTML}
+          </div>
+          <div class="explanation-panel" id="exp-${q.id}"></div>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const root = document.getElementById('quiz-root');
+      let html = '';
+
+      // Group by Parts
+      const partsOrder = [
+        'PART I. PHONETICS (5 questions)',
+        'PART II. VOCABULARY AND GRAMMAR (20 questions)',
+        'PART III. COMMUNICATION & ERROR IDENTIFICATION (5 questions)',
+        'PART IV. READING (10 questions)',
+        'PART V. WRITING (10 questions)'
+      ];
+
+      partsOrder.forEach(partName => {
+        const partQuestions = preparedQuestions.filter(q => q.part === partName);
+        html += `<section class="part-card">`;
+        html += `<div class="part-header"><span>📌 ${partName}</span></div>`;
+
+        if (partName === 'PART IV. READING (10 questions)') {
+          // Cloze Passage Side-by-Side
+          const clozeQs = partQuestions.filter(q => q.readingGroup === 'cloze');
+          html += `<div class="part-instruction">Read the following passage and mark the letter A, B, C, or D to indicate the correct word or phrase that best fits each of the numbered blanks (31–35).</div>`;
+          html += `<div class="reading-split-container">`;
+          html += `<div class="reading-passage-pane">${PASSAGE_CLOZE}</div>`;
+          html += `<div class="reading-questions-pane">${clozeQs.map(renderQuestionHTML).join('')}</div>`;
+          html += `</div>`;
+
+          // Reading Comprehension Side-by-Side
+          const compQs = partQuestions.filter(q => q.readingGroup === 'comp');
+          html += `<div class="part-instruction">Read the following passage and mark the letter A, B, C, or D to indicate the correct answer to each of the questions (36–40).</div>`;
+          html += `<div class="reading-split-container">`;
+          html += `<div class="reading-passage-pane">${PASSAGE_COMPREHENSION}</div>`;
+          html += `<div class="reading-questions-pane">${compQs.map(renderQuestionHTML).join('')}</div>`;
+          html += `</div>`;
+        } else {
+          partQuestions.forEach(q => {
+            if (q.subInstruction) {
+              html += `<div class="part-instruction">${q.subInstruction}</div>`;
+            }
+            html += renderQuestionHTML(q);
+          });
+        }
+
+        html += `</section>`;
+      });
+
+      root.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 5. OPTION SELECTION (Purple highlight during exam, no answer leak!)
+    // =========================================================================
+    function selectOption(qId, optIdx) {
+      if (isSubmitted) return; // Lock answers after submission
+      playSelectPop();
+      userSelections[qId] = optIdx;
+
+      // Update UI buttons for this question
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`btn-q${qId}-opt${i}`);
+        if (btn) {
+          if (i === optIdx) {
+            btn.classList.add('selected');
+          } else {
+            btn.classList.remove('selected');
+          }
+        }
+      }
+
+      // Update live answered counter
+      const answeredCount = Object.keys(userSelections).length;
+      document.getElementById('progress-mini').textContent = `Đã làm: ${answeredCount} / 50 câu`;
+    }
+
+    // =========================================================================
+    // 6. 50-MINUTE COUNTDOWN TIMER
+    // =========================================================================
+    const TOTAL_SECONDS = 50 * 60; // 50 minutes = 3000 seconds
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      const display = document.getElementById('timer-display');
+      const widget = document.getElementById('timer-widget');
+      display.textContent = formatTime(remainingSeconds);
+
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        remainingSeconds--;
+        if (remainingSeconds <= 300) {
+          widget.classList.add('warning');
+        }
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          display.textContent = '00:00';
+          clearInterval(timerInterval);
+          submitQuiz(true);
+          return;
+        }
+        display.textContent = formatTime(remainingSeconds);
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 7. GRADING, ROOT-CAUSE ANALYSIS & COMPETENCY REPORT
+    // =========================================================================
+    function replayQuestionEffect(isCorrect, qId) {
+      const box = document.getElementById(`qbox-${qId}`);
+      if (isCorrect) {
+        playDing();
+        launchConfetti();
+      } else {
+        playWrong();
+        if (box) {
+          box.classList.remove('shake-anim');
+          void box.offsetWidth;
+          box.classList.add('shake-anim');
+        }
+      }
+    }
+
+    function submitQuiz(autoSubmitted = false) {
+      if (isSubmitted) {
+        document.getElementById('report-modal').classList.add('active');
+        return;
+      }
+
+      const answeredCount = Object.keys(userSelections).length;
+      if (!autoSubmitted && answeredCount < 50) {
+        const confirmSubmit = confirm(`Em mới hoàn thành ${answeredCount}/50 câu. Em có chắc chắn muốn nộp bài ngay bây giờ không?`);
+        if (!confirmSubmit) return;
+      }
+
+      // Stop countdown timer immediately
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      const timeUsedSec = TOTAL_SECONDS - remainingSeconds;
+      const timeUsedStr = `${Math.floor(timeUsedSec / 60)} phút ${timeUsedSec % 60} giây`;
+
+      // Initialize domain statistics
+      const domainStats = {};
+      KNOWLEDGE_DOMAINS.forEach(d => {
+        domainStats[d.key] = { ...d, correct: 0, total: 0, wrongItems: [] };
+      });
+
+      const rootCauseCounts = {
+        'Hổng kiến thức nền (Knowledge Gap)': 0,
+        'Hổng Ngữ pháp khi dịch & viết câu (Grammar Gap)': 0,
+        'Thiếu Kỹ năng làm bài (Skill Deficit)': 0,
+        'Ẩu / Thiếu tập trung (Careless Mistakes)': 0
+      };
+
+      let totalCorrect = 0;
+
+      // Grade all 50 questions and update each question box in-place
+      preparedQuestions.forEach(q => {
+        const chosenIdx = userSelections[q.id];
+        const correctIdx = q.shuffledOptions.findIndex(o => o.isCorrect);
+        const isCorrect = (chosenIdx !== undefined && chosenIdx === correctIdx);
+
+        const dStat = domainStats[q.domain];
+        dStat.total++;
+
+        const qBox = document.getElementById(`qbox-${q.id}`);
+        const expPanel = document.getElementById(`exp-${q.id}`);
+
+        // Disable all option buttons and highlight correct/wrong
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`btn-q${q.id}-opt${i}`);
+          btn.disabled = true;
+          btn.classList.remove('selected');
+          if (i === correctIdx) {
+            btn.classList.add('correct-answer');
+          } else if (i === chosenIdx && !isCorrect) {
+            btn.classList.add('wrong-answer');
+          }
+        }
+
+        const correctLetter = LETTERS[correctIdx];
+        const correctHTML = q.shuffledOptions[correctIdx].html;
+        let studentChoiceText = '';
+        let diagnosedCause = q.errorType;
+
+        if (chosenIdx === undefined) {
+          studentChoiceText = '<span style="color:#C92A38; font-weight:900;">Chưa chọn đáp án (Bỏ trống)</span>';
+          diagnosedCause = 'Ẩu / Thiếu tập trung (Careless Mistakes)';
+        } else {
+          const chosenLetter = LETTERS[chosenIdx];
+          const chosenHTML = q.shuffledOptions[chosenIdx].html;
+          if (isCorrect) {
+            studentChoiceText = `<span style="color:#1B7A37; font-weight:900;">${chosenLetter}. ${chosenHTML} (Chính xác!)</span>`;
+          } else {
+            studentChoiceText = `<span style="color:#C92A38; font-weight:900;">${chosenLetter}. ${chosenHTML} (Sai)</span>`;
+          }
+        }
+
+        if (isCorrect) {
+          totalCorrect++;
+          dStat.correct++;
+          qBox.classList.add('graded-correct');
+          expPanel.innerHTML = `
+            <div class="exp-status-row">
+              <span class="tag-pill tag-correct">✅ CHÍNH XÁC</span>
+              <span class="tag-pill tag-root">🎯 Đáp án đúng: ${correctLetter}. ${correctHTML}</span>
+              <button type="button" class="replay-fx-btn" onclick="replayQuestionEffect(true, ${q.id})">🔔 Nghe Ding</button>
+            </div>
+            <div><strong>Đáp án học sinh đã chọn:</strong> ${studentChoiceText}</div>
+            <div style="margin-top:6px;">${q.explanation}</div>
+          `;
+        } else {
+          qBox.classList.add('graded-wrong', 'shake-anim');
+          rootCauseCounts[diagnosedCause] = (rootCauseCounts[diagnosedCause] || 0) + 1;
+          dStat.wrongItems.push(`Câu ${q.displayNum}`);
+          expPanel.innerHTML = `
+            <div class="exp-status-row">
+              <span class="tag-pill tag-wrong">❌ SAI / CẦN XEM LẠI</span>
+              <span class="tag-pill tag-root">🔍 Nguyên nhân: ${diagnosedCause}</span>
+              <button type="button" class="replay-fx-btn" onclick="replayQuestionEffect(false, ${q.id})">🎺 Nghe hiệu ứng</button>
+            </div>
+            <div><strong>Đáp án học sinh đã chọn:</strong> ${studentChoiceText}</div>
+            <div><strong>Đáp án đúng chính xác:</strong> <span style="color:#1B7A37; font-weight:900;">${correctLetter}. ${correctHTML}</span></div>
+            <div style="margin-top:6px;">${q.explanation}</div>
+          `;
+        }
+        expPanel.style.display = 'block';
+      });
+
+      // Play celebration or gentle error sound on submission
+      const scorePercent = Math.round((totalCorrect / 50) * 100);
+      const score10 = (totalCorrect * 0.2).toFixed(1);
+
+      if (scorePercent >= 50) {
+        playDing();
+        launchConfetti();
+      } else {
+        playWrong();
+      }
+
+      // Classify each domain into 3 Competency Levels
+      const masteredList = [];
+      const practiceList = [];
+      const weakList = [];
+      let lowestDomain = null;
+      let lowestPct = 101;
+
+      const matrixRowsHTML = KNOWLEDGE_DOMAINS.map(d => {
+        const stat = domainStats[d.key];
+        const pct = Math.round((stat.correct / stat.total) * 100);
+        let levelBadge = '';
+        if (pct > 80) {
+          levelBadge = `<span class="level-badge level-mastered">Đã nắm chắc (&gt;80%)</span>`;
+          masteredList.push(`${stat.label} (${stat.correct}/${stat.total} câu - ${pct}%)`);
+        } else if (pct >= 50) {
+          levelBadge = `<span class="level-badge level-practice">Chưa ổn định / Hay nhầm lẫn (50%–80%)</span>`;
+          practiceList.push(`${stat.label} (${stat.correct}/${stat.total} câu - ${pct}%)`);
+        } else {
+          levelBadge = `<span class="level-badge level-weak">Hổng kiến thức / Yếu kém (&lt;50%)</span>`;
+          weakList.push(`${stat.label} (${stat.correct}/${stat.total} câu - ${pct}%)`);
+        }
+
+        if (pct < lowestPct) {
+          lowestPct = pct;
+          lowestDomain = { ...stat, pct };
+        }
+
+        return `
+          <tr>
+            <td>${stat.label}</td>
+            <td style="text-align:center;">${stat.correct} / ${stat.total}</td>
+            <td style="text-align:center;">${pct}%</td>
+            <td>${levelBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Find top root cause
+      let topCause = 'Không có lỗi sai đáng kể';
+      let maxCauseCount = 0;
+      Object.entries(rootCauseCounts).forEach(([cause, count]) => {
+        if (count > maxCauseCount) {
+          maxCauseCount = count;
+          topCause = `${cause} (${count} câu)`;
+        }
+      });
+
+      // Encouraging teacher message
+      let encouragement = '';
+      if (totalCorrect >= 45) {
+        encouragement = '🌟 Xuất sắc tuyệt đối! Em đã làm chủ toàn diện kiến thức Unit 4–5–6 Tiếng Anh 8. Cô Lâm Oanh rất tự hào về em!';
+      } else if (totalCorrect >= 35) {
+        encouragement = '👏 Làm tốt lắm! Em đã nắm được phần lớn kiến thức trọng tâm. Hãy rà soát kỹ các câu báo đỏ bên dưới để bứt phá lên điểm 9–10 nhé!';
+      } else if (totalCorrect >= 25) {
+        encouragement = '💪 Cố gắng lên em nhé! Em đã có nền tảng cơ bản nhưng còn mất điểm ở một số bẫy ngữ pháp và kỹ năng đọc/viết. Xem kỹ phần phân tích bên dưới cùng cô nào!';
+      } else {
+        encouragement = '🌱 Đừng nản lòng nhé! Bài kiểm tra này giúp cô trò mình tìm ra chính xác những lỗ hổng kiến thức cần bù đắp ngay trước kỳ thi. Hãy đọc kỹ từng giải thích màu đỏ bên dưới nhé!';
+      }
+
+      const biggestProblemHTML = (totalCorrect === 50)
+        ? `Học sinh hoàn thành xuất sắc <strong>50/50 câu (100%)</strong>, không mắc bất kỳ lỗi sai nào ở cả 6 mảng kiến thức!`
+        : `Học sinh đang gặp khó khăn nhất ở mảng <strong>${lowestDomain.label}</strong> (tỉ lệ đúng <strong>${lowestDomain.pct}%</strong> – sai các câu: ${lowestDomain.wrongItems.join(', ')}).<br>
+           • <strong>Nguyên nhân gốc rễ chiếm tỉ trọng cao nhất:</strong> <span style="color:#C92A38; font-weight:800;">${topCause}</span>.<br>
+           • <strong>Giải pháp khắc phục từ Ms Lâm Oanh:</strong> ${lowestDomain.advice}`;
+
+      const reportHTML = `
+        <div class="score-hero-box">
+          <div style="font-weight:800; font-size:0.95rem; opacity:0.95;">👩‍🏫 BÁO CÁO KẾT QUẢ & ĐÁNH GIÁ NĂNG LỰC – MS LÂM OANH</div>
+          <div class="score-big" id="modal-score-title">${totalCorrect} / 50 câu (${score10} điểm)</div>
+          <div style="font-weight:700; font-size:0.95rem;">Tỉ lệ chính xác: ${scorePercent}% | Thời gian hoàn thành: ${timeUsedStr}</div>
+          <p style="margin-top:10px; background:rgba(255,255,255,0.18); padding:10px 14px; border-radius:14px; font-weight:700;">${encouragement}</p>
+        </div>
+
+        <h3 style="color:#5E35B1; font-weight:900; margin-bottom:6px;">📊 BẢNG THỐNG KÊ MA TRẬN KIẾN THỨC</h3>
+        <div style="overflow-x:auto;">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Mảng kiến thức / Kỹ năng</th>
+                <th style="text-align:center;">Số câu đúng</th>
+                <th style="text-align:center;">Tỉ lệ</th>
+                <th>Mức độ năng lực</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${matrixRowsHTML}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="competency-section">
+          <h3>📋 BÁO CÁO NĂNG LỰC CHI TIẾT (ROOT-CAUSE ANALYSIS)</h3>
+          <div class="competency-block" style="border-left-color:#00D26A;">
+            <strong>1. Điểm mạnh (Đã nắm chắc kiến thức &gt; 80%):</strong><br>
+            ${masteredList.length > 0 ? masteredList.map(item => `✅ ${item}`).join('<br>') : 'Chưa có mảng nào đạt trên 80%. Em cần củng cố đều tất cả các chuyên đề nhé!'}
+          </div>
+          <div class="competency-block" style="border-left-color:#FDCB6E;">
+            <strong>2. Điểm yếu & Mảng chưa ổn định (Cần luyện tập thêm):</strong><br>
+            ${(weakList.length === 0 && practiceList.length === 0)
+              ? '🎉 Tuyệt vời! Không có mảng kiến thức nào bị hổng hay nhầm lẫn.'
+              : [
+                  ...weakList.map(item => `🚨 <strong>Hổng kiến thức (&lt;50%):</strong> ${item}`),
+                  ...practiceList.map(item => `⚠️ <strong>Hay nhầm lẫn (50%–80%):</strong> ${item}`)
+                ].join('<br>')
+            }
+          </div>
+          <div class="competency-block" style="border-left-color:#FF4757;">
+            <strong>3. Vấn đề lớn nhất & Phân tích Nguyên nhân gốc rễ:</strong><br>
+            ${biggestProblemHTML}
+          </div>
+        </div>
+      `;
+
+      // Populate Modal
+      document.getElementById('report-modal-content').innerHTML = `
+        ${reportHTML}
+        <button type="button" class="close-review-btn" onclick="closeModalAndReview()">
+          🔍 XEM LẠI CHI TIẾT TỪNG CÂU ĐÚNG / SAI TRÊN BÀI LÀM
+        </button>
+      `;
+
+      // Populate Persistent Banner on the main exam page
+      const banner = document.getElementById('persistent-report-banner');
+      banner.innerHTML = `
+        ${reportHTML}
+        <div style="text-align:center; font-weight:800; color:#5E35B1;">
+          👇 Kéo xuống dưới để xem lại toàn bộ bài làm: Các câu sai được tô <span style="color:#FF4757;">ĐỎ</span> kèm đáp án em đã chọn, đáp án đúng và giải thích siêu chi tiết!
+        </div>
+      `;
+      banner.style.display = 'block';
+
+      // Update Submit button text so student can re-open popup anytime
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.textContent = '📊 MỞ LẠI BẢNG ĐIỂM & BÁO CÁO NĂNG LỰC';
+
+      // Show modal
+      document.getElementById('report-modal').classList.add('active');
+    }
+
+    function closeModalAndReview() {
+      document.getElementById('report-modal').classList.remove('active');
+      // Scroll smoothly to the first wrong question (or top of persistent report)
+      const firstWrong = document.querySelector('.question-box.graded-wrong');
+      if (firstWrong) {
+        firstWrong.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        document.getElementById('persistent-report-banner').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initQuiz();
+      startTimer();
+    });
+  </script>
+</body>
+</html>
